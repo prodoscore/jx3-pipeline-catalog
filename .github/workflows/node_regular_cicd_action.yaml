@@ -175,15 +175,8 @@ jobs:
       #               done
       #               cat comment.txt
       #               docker image ls -a 
-      # Create a short-lived npm token for private Artifact Registry packages,
-      # using the Google login from the Auth step (Workload Identity Federation).
-      # The file is passed to the Docker build as a BuildKit secret, so it is never
-      # stored in an image layer. Dockerfiles that don't use the secret ignore it.
-      #
-      # The repo .npmrc is only READ, never modified, so repos that still keep
-      # credentials in .npmrc continue to build exactly as before.
-      # (google-artifactregistry-auth is not used here because it rewrites the repo
-      # .npmrc and moves any _password out of it, which breaks those repos.)
+      # Create short-lived npm token from Workload Identity and pass as BuildKit secret.
+      # Only reads repo .npmrc (never modifies). Dockerfiles opt-in via --mount=type=secret.
       - name: NPM_Registry_Auth
         shell: bash
         run: |-
